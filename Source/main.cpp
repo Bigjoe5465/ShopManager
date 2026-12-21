@@ -1,0 +1,325 @@
+#include<map>
+#include<vector>
+#include<string>
+#include<iostream>
+
+using namespace std;
+
+void menu();
+
+//Gestion des produits
+void AddItem();
+void RemoveItem();
+void ModifyItem();
+void SearchItem();
+void DysplayItem();
+
+//Gestion des stocks
+void AddStock();
+void RemoveStock();
+void DysplaySmallStock();
+void DysplayEmptyStock();
+void DysplaySumStock();
+
+//Gestion des clients
+void AddCustomer();
+void RemoveCustomer();
+void ModifyCustomer();
+void SearchCustomer();
+void PurchaseHistoryCustomer();
+
+//Gestion des ventes
+void SellItem();
+
+//Gestion des statistiques
+void SumProduct();
+void SumCustomer();
+void Revenues();
+void SalesNumber();
+void DysplayBestSelling();
+void DysplayLeastSold();
+
+//Fonction utilitaire
+void Pause();
+
+int main()
+{
+    menu();
+    return 0;
+}
+
+void menu()
+{
+    unsigned int UserAnswer; 
+    bool Run = true;
+    bool RunSubMenu = true;
+    while(Run)
+    {
+        system("clear");
+
+        cout << "MENU" << endl;
+        cout << "1. Gestion des produits" << endl;
+        cout << "2. Gestion des stocks" << endl;
+        cout << "3. Gestion des clients" << endl;
+        cout << "4. Vendre des items" << endl;
+        cout << "5. Gestion des statistiques" << endl;
+        cout << "6. Quitter" << endl;
+        cin >> UserAnswer;
+
+        switch(UserAnswer)
+        {
+            case 1:
+                do
+                {
+                    system("clear");
+
+                    cout << "GESTION DES PRODUITS" << endl;
+                    cout << "1. Ajouter un produit" << endl;
+                    cout << "2. Supprimer un produit" << endl;
+                    cout << "3. Modifier un produit" << endl;
+                    cout << "4. Rechercher un produit" << endl;
+                    cout << "5. Afficher tous les produits" << endl;
+                    cout << "6. Retour au menu" << endl;
+                    cin >> UserAnswer;
+
+                    switch(UserAnswer)
+                    {
+                        case 1:
+                            AddItem();
+                            break;
+                        case 2:
+                            RemoveItem();
+                            break;
+                        case 3:
+                            ModifyItem();
+                            break;
+                        case 4:
+                            SearchItem();
+                            break;
+                        case 5:
+                            DysplayItem();
+                            break;
+                        case 6:
+                            Run = true;
+                            RunSubMenu = false;
+                            break;
+                        default:
+                            break;
+                    }
+                }
+                while(RunSubMenu);
+                break;
+            case 2:
+                do
+                {
+                    system("clear");
+
+                    cout << "GESTION DES STOCKS" << endl;
+                    cout << "1. Ajouter a un stock" << endl;
+                    cout << "2. Retirer a un stock" << endl;
+                    cout << "3. Afficher les stocks faibles" << endl;
+                    cout << "4. Afficher les stocks epuises" << endl;
+                    cout << "5. Afficher le totale des stocks" << endl;
+                    cout << "6. Retour au menu" << endl;
+                    cin >> UserAnswer;
+
+                    switch(UserAnswer)
+                    {
+                        case 1:
+                            AddStock();
+                            break;
+                        case 2:
+                            RemoveStock();
+                            break;
+                        case 3:
+                            DysplaySmallStock();
+                            break;
+                        case 4:
+                            DysplayEmptyStock();
+                            break;
+                        case 5:
+                            DysplaySumStock();
+                            break;
+                        case 6:
+                            Run = true;
+                            RunSubMenu = false;
+                            break;
+                        default:
+                            break;
+                    }
+                }
+                while(RunSubMenu);
+                break;
+            case 3:
+                do
+                {
+                    system("clear");
+
+                    cout << "GESTION DES CLIENTS" << endl;
+                    cout << "1. Ajouter un client" << endl;
+                    cout << "2. Supprimer un client" << endl;
+                    cout << "3. Modifier les infos d'un client" << endl;
+                    cout << "4. Rechercher un client" << endl;
+                    cout << "5. Consulter l'historique d'achats" << endl;
+                    cout << "6. Retour au menu" << endl;
+                    cin >> UserAnswer;
+
+                    switch(UserAnswer)
+                    {
+                        case 1:
+                            AddCustomer();
+                            break;
+                        case 2:
+                            RemoveCustomer();
+                            break;
+                        case 3:
+                            ModifyCustomer();
+                            break;
+                        case 4:
+                            SearchCustomer();
+                            break;
+                        case 5:
+                            PurchaseHistoryCustomer();
+                            break;
+                        case 6:
+                            Run = true;
+                            RunSubMenu = false;
+                            break;
+                        default:
+                            break;
+                    }
+                }
+                while(RunSubMenu);
+                break;
+            case 4:
+                do
+                {
+                    char Continue;
+
+                    system("clear");
+
+                    SellItem();
+
+                    cout << "Voulez-vous continuer [Y/N]";
+                    cin >> Continue;
+
+                    if(Continue == 'Y')
+                    {
+                        RunSubMenu = true;
+                    }
+                    else if(Continue == 'N')
+                    {
+                        RunSubMenu = false;
+                    }
+                    else
+                    {
+                        cout << "Reponse incorrecte, retour au menu pricipal" << endl;
+                        Pause();
+                    }
+                }
+                while(RunSubMenu);
+                break;
+            case 5:
+                do
+                {
+                    system("clear");
+
+                    cout << "GESTION DES STATISTIQUES" << endl;
+                    cout << "1. Total de produits" << endl;
+                    cout << "2. Total de clients" << endl;
+                    cout << "3. Chiffre d'affaires" << endl;
+                    cout << "4. Nombre de ventes realisees" << endl;
+                    cout << "5. Produit le plus vendu" << endl;
+                    cout << "6. Produit le moins vendu" << endl;
+                    cout << "7. Valeur totale du stock" << endl;
+                    cout << "8. Retour au menu" << endl;
+                    cin >> UserAnswer;
+
+                    switch (UserAnswer)
+                    {
+                        case 1:
+                            SumProduct();
+                            break;
+                        case 2:
+                            SumCustomer();
+                            break;
+                        case 3:
+                            Revenues();
+                            break;
+                        case 4:
+                            SalesNumber();
+                            break;
+                        case 5:
+                            DysplayBestSelling();
+                            break;
+                        case 6:
+                            DysplayLeastSold();
+                            break;
+                        case 7:
+                            DysplaySumStock();
+                            break;
+                        case 8:
+                            Run = true;
+                            RunSubMenu = false;
+                            break;
+                        default:
+                            break;
+                    }
+                }
+                while(RunSubMenu);
+                break;
+            case 6:
+                Run = false;
+                break;
+            default:
+                break;
+        }
+    }
+}
+
+//Gestion des produits
+void AddItem(){}
+void RemoveItem(){}
+void ModifyItem(){}
+void SearchItem(){}
+void DysplayItem(){}
+
+//Gestion des stocks
+void AddStock(){}
+void RemoveStock(){}
+void DysplaySmallStock(){}
+void DysplayEmptyStock(){}
+void DysplaySumStock(){}
+
+//Gestion des clients
+void AddCustomer(){}
+void RemoveCustomer(){}
+void ModifyCustomer(){}
+void SearchCustomer(){}
+void PurchaseHistoryCustomer(){}
+
+//Gestion des ventes
+void SellItem()
+{
+    //1. Selectionner un client
+    //2. Ajouter des produits a son panier
+    //3. Definir la quantite souhaitee
+    //4. Consulter le montant total
+    //5. Faire un recapitulatif
+    //6. Comfirmer ou annuler la vente  
+}
+
+//Gestion des statistiques
+void SumProduct(){}
+void SumCustomer(){}
+void Revenues(){}
+void SalesNumber(){}
+void DysplayBestSelling(){}
+void DysplayLeastSold(){}
+
+void Pause()
+{
+    cout << "\nAppuyez sur Entree pour continuer...";
+    cin.ignore();
+    cin.get();
+}
