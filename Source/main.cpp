@@ -2,8 +2,13 @@
 #include<vector>
 #include<string>
 #include<iostream>
+#include"Customer.hpp"
+#include"Item.hpp"
 
 using namespace std;
+
+vector<Item> StockItem;
+vector<Customer> CustomerList;
 
 void menu();
 
@@ -278,7 +283,44 @@ void menu()
 }
 
 //Gestion des produits
-void AddItem(){}
+void AddItem()
+{
+    unsigned int ID;
+    string Name;
+    string Description;
+    unsigned int Price;
+    unsigned int Quantity;
+    unsigned int MaxQuantity;
+    Categorie Type;
+
+    cout << "AJOUTER UN PRODUIT" << endl;
+    cout << "Indiquer une ID" << endl;
+    cin >> ID;
+
+    cout << "Indiquer un nom" << endl;
+    cin >> Name;
+    cin.ignore();
+
+    cout << "Indiquer une description" << endl;
+    getline(cin, Description);
+
+    cout << "Indiquer le prix" << endl;
+    cin >> Price;
+
+    cout << "Indiquer la quantite initial" << endl;
+    cin >> Quantity;
+
+    cout << "Indiquer la quantite maximale stockable" << endl;
+    cin >> MaxQuantity;
+
+    cout << "Indiquer l'une des categories" << endl;
+    for(int i = 0; i > NumberOfCategorie; ++i)
+    {
+        cout << CategorieName[i];
+    }
+
+    Item NewItem = Item(ID, Name, Description, Price, Quantity, MaxQuantity, Type);
+}
 void RemoveItem(){}
 void ModifyItem(){}
 void SearchItem(){}
