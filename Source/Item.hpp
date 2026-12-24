@@ -23,6 +23,7 @@ class Item
         Categorie Type);
 
     //Acceder aux attributs
+    void GetID(unsigned int& ID);
     void GetName(std::string& Name);
     void GetDescription(std::string& Description);
     void GetPrice(unsigned int& Price);

@@ -7,6 +7,11 @@ Item::Item(unsigned int ID,  std::string Name, std::string Description,
     ItemQuantity(Quantity), ItemMaxQuantity(MaxQuantity), ItemType(Type){}
 
 //Acceder aux attributs
+void Item::GetID(unsigned int& ID)
+{
+    ID = ItemID;
+}
+
 void Item::GetName(std::string& Name)
 {
     Name = ItemName;

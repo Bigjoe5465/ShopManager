@@ -2,6 +2,7 @@
 #include<vector>
 #include<string>
 #include<iostream>
+#include<list>
 #include"Customer.hpp"
 #include"Item.hpp"
 
@@ -114,6 +115,7 @@ void menu()
                             break;
                         case 5:
                             DysplayItem();
+                            Pause();
                             break;
                         case 6:
                             Run = true;
@@ -329,10 +331,23 @@ void AddItem()
     Categorie Type;
 
     int UserChoice;
+    bool Continue;
 
     cout << "AJOUTER UN PRODUIT" << endl << endl;
     cout << "Indiquer une ID" << endl;
     cin >> ID;
+
+    for(Item element : StockItem)
+    {
+        unsigned int ActualID;
+        element.GetID(ActualID);
+        if(ActualID == ID)
+        {
+            cout << "ID deja prise";
+            return;
+        }
+    }
+    
     cout << endl;
 
     cout << "Indiquer un nom" << endl;
@@ -357,25 +372,108 @@ void AddItem()
     cout << endl;
     
     cout << "Indiquer l'une des categories" << endl;
-    for(int i = 0; i < NumberOfCategorie; i++)
+    do
     {
-        cout << i << ". " << CategorieName[i] << endl;
+        for(int i = 0; i < NumberOfCategorie; i++)
+        {
+            cout << i << ". " << CategorieName[i] << endl;
+        }
+        cin >> UserChoice;
+
+        if(!(cin >> UserChoice))
+        {
+            cout << "veuillez indiquer un chiffre" << endl;
+            cin.clear();
+            cin.ignore();
+            Continue = true;
+        }
+        else
+        {
+            Continue = false;
+        }
     }
-    cin >> UserChoice;
+    while(Continue = true);
 
     Type = static_cast<Categorie>(UserChoice);
 
     Item NewItem = Item(ID, Name, Description, Price, Quantity, MaxQuantity, Type);
 
     cout << endl;
+
+    StockItem.push_back(NewItem); 
     cout << "Produit ajoute";
     
     Pause();
 }
-void RemoveItem(){}
+void RemoveItem()
+{
+    int UserChoice;
+    char UserAnswer;
+    string ItemName;
+
+    DysplayItem();
+
+    cout << "Qu'elle produit a supprimer ?" << endl;
+    cin >> UserChoice;
+    cout << endl;
+
+    StockItem[UserChoice].GetName(ItemName);
+    cout << "Voulez-vous supprimer " << ItemName << " [y/n]"; 
+    cin >> UserAnswer;
+
+    if(UserAnswer == 'y')
+    {
+        UserChoice--;
+        StockItem.erase(StockItem.begin() + UserChoice);
+        cout << endl;
+
+        cout << "Produit supprimer";
+        Pause();
+    }
+    else if(UserAnswer == 'n')
+    {
+        cout << "Le produit n'est pas supprimer";
+        Pause();
+        return;
+    }
+    else
+    {
+        cout << "Reponse incorrect";
+        Pause();
+        return;
+    }
+}
 void ModifyItem(){}
 void SearchItem(){}
-void DysplayItem(){}
+void DysplayItem()
+{
+    int i = 0;
+    unsigned int ID;
+    string Name;
+    string Description;
+    unsigned int Price;
+    unsigned int Quantity;
+    Categorie Type;
+
+    for(Item element : StockItem)
+    {
+        element.GetID(ID);
+        element.GetName(Name);
+        element.GetDescription(Description);
+        element.GetPrice(Price);
+        element.GetQuantity(Quantity);
+        
+        cout << "Index" << i << endl;
+        cout << "ID : " << ID << endl;
+        cout << "Nom : " << Name << endl;
+        cout << "Description : " << Description << endl;
+        cout << "Prix : " << Price << endl;
+        cout << "Quantite : " << Quantity << endl;
+        cout << "Type : " << Type << endl << endl;
+
+        i++;
+    }
+}
 
 //Gestion des stocks
 void AddStock(){}
@@ -385,7 +483,49 @@ void DysplayEmptyStock(){}
 void DysplaySumStock(){}
 
 //Gestion des clients
-void AddCustomer(){}
+void AddCustomer()
+{
+    system("clear");
+
+    unsigned int ID;
+    string CustomerFName;
+    string CustomerLName;
+    unsigned int CustomerCellPhone;
+
+    cout << "AJOUTER UN CLIENT" << endl;
+    
+    cout << "Indiquer l'ID";
+    cin >> ID;
+
+    for(Customer element : CustomerList)
+    {
+        unsigned int ActualID;
+        element.GetID(ActualID);
+
+        if(ActualID == ID)
+        {
+            cout << "ID deja prise" << endl;
+            Pause();
+            return;
+        }
+    }
+
+    cout << "Indiquer le prenom";
+    cin >> CustomerFName;
+
+    cout << "Indiquer le nom";
+    cin >> CustomerLName;
+
+    cout << "Indiquer le numero de telephone";
+    cin >> CustomerCellPhone;
+
+    if(!(CustomerCellPhone < 10000000) || !(CustomerCellPhone > 99999999))
+    {
+        cout << "Numero incorrecte" << endl;
+        Pause();
+        return;
+    }
+}
 void RemoveCustomer(){}
 void ModifyCustomer(){}
 void SearchCustomer(){}
