@@ -47,7 +47,9 @@ void Item::AddItem(unsigned int ToAd)
 
 void Item::RemoveItem(unsigned int ToRemove)
 {
-    if((ItemQuantity - ToRemove) < 0)
+    int QuantityRemoved = ItemQuantity - ToRemove;
+
+    if(QuantityRemoved < 0)
     {
         ItemQuantity = 0;
     }

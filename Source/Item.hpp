@@ -4,25 +4,15 @@
 #include<iostream>
 #include<string>
 
-int NumberOfCategorie = 5;
-
 enum Categorie
 {
-    Alimentaire,
-    Divertissement,
-    Electronique,
-    Mobilier,
-    Autre
+    Alimentaire = 0,
+    Divertissement = 1,
+    Electronique = 2, 
+    Mobilier = 3,
+    Autre = 4
 };
 
-std::string CategorieName[5] =
-{
-    "Alimentaire",
-    "Divertissement",
-    "Electronique",
-    "Mobilier",
-    "Autre"
-};
 
 class Item
 {

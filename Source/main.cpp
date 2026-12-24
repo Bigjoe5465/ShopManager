@@ -10,6 +10,11 @@ using namespace std;
 vector<Item> StockItem;
 vector<Customer> CustomerList;
 
+int NumberOfCategorie = 5;
+
+string CategorieName[5];
+
+
 void menu();
 
 //Gestion des produits
@@ -49,6 +54,12 @@ void Pause();
 
 int main()
 {
+    CategorieName[0] = "Alimentaire";
+    CategorieName[1] = "Divertissement";
+    CategorieName[2] = "Electronique";
+    CategorieName[3] = "Mobilier";
+    CategorieName[4] = "Autre";
+
     menu();
     return 0;
 }
@@ -109,6 +120,14 @@ void menu()
                             RunSubMenu = false;
                             break;
                         default:
+                            Run = true;
+                            RunSubMenu = true;
+
+                            if(!(cin >> UserAnswer))
+                            {
+                                cin.clear();
+                                cin.ignore();
+                            }
                             break;
                     }
                 }
@@ -150,6 +169,14 @@ void menu()
                             RunSubMenu = false;
                             break;
                         default:
+                            Run = true;
+                            RunSubMenu = true;
+
+                            if(!(cin >> UserAnswer))
+                            {
+                                cin.clear();
+                                cin.ignore();
+                            }
                             break;
                     }
                 }
@@ -277,6 +304,12 @@ void menu()
                 Run = false;
                 break;
             default:
+                Run = true;
+                if(!(cin >> UserAnswer))
+                {
+                    cin.clear();
+                    cin.ignore();
+                }
                 break;
         }
     }
@@ -285,6 +318,8 @@ void menu()
 //Gestion des produits
 void AddItem()
 {
+    system("clear");
+    
     unsigned int ID;
     string Name;
     string Description;
@@ -293,33 +328,49 @@ void AddItem()
     unsigned int MaxQuantity;
     Categorie Type;
 
-    cout << "AJOUTER UN PRODUIT" << endl;
+    int UserChoice;
+
+    cout << "AJOUTER UN PRODUIT" << endl << endl;
     cout << "Indiquer une ID" << endl;
     cin >> ID;
+    cout << endl;
 
     cout << "Indiquer un nom" << endl;
     cin >> Name;
+    cout << endl;
     cin.ignore();
 
     cout << "Indiquer une description" << endl;
     getline(cin, Description);
+    cout << endl;
 
     cout << "Indiquer le prix" << endl;
     cin >> Price;
+    cout << endl;
 
     cout << "Indiquer la quantite initial" << endl;
     cin >> Quantity;
+    cout << endl;
 
     cout << "Indiquer la quantite maximale stockable" << endl;
     cin >> MaxQuantity;
-
+    cout << endl;
+    
     cout << "Indiquer l'une des categories" << endl;
-    for(int i = 0; i > NumberOfCategorie; ++i)
+    for(int i = 0; i < NumberOfCategorie; i++)
     {
-        cout << CategorieName[i];
+        cout << i << ". " << CategorieName[i] << endl;
     }
+    cin >> UserChoice;
+
+    Type = static_cast<Categorie>(UserChoice);
 
     Item NewItem = Item(ID, Name, Description, Price, Quantity, MaxQuantity, Type);
+
+    cout << endl;
+    cout << "Produit ajoute";
+    
+    Pause();
 }
 void RemoveItem(){}
 void ModifyItem(){}
